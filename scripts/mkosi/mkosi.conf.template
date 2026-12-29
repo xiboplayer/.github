@@ -5,7 +5,7 @@
 
 [Distribution]
 Distribution=fedora
-Release=44
+Release=45
 
 [Output]
 Format=disk

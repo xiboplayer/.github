@@ -36,12 +36,12 @@ on:
         default: '0.2.0'
       fedora-version:
         type: string
-        default: '44'
+        default: '45'
         description: 'Fedora release the images are built from: build containers, netinst ISO, RPM Fusion and the xiboplayer repo path. Must match the caller''s kickstart and mkosi.conf.'
       netinst-respin:
         type: string
-        default: '1.7'
-        description: 'Compose suffix of the Fedora Everything netinst ISO for fedora-version (Fedora-Everything-netinst-<arch>-<fedora-version>-<respin>.iso; 1.7 for Fedora 44).'
+        default: '1.4'
+        description: 'Compose suffix of the Fedora Everything netinst ISO for fedora-version (Fedora-Everything-netinst-<arch>-<fedora-version>-<respin>.iso; 1.4 for Fedora 45).'
       # ── Customization + test-iteration inputs ──────────────────────────
       # All default to empty/false so existing callers keep working
       # byte-for-byte. Set from test-image workflows to override grub menu
@@ -62,7 +62,7 @@ on:
       iso-grub-replacements:
         type: string
         default: ''
-        description: 'Multiline text replacements applied by mkksiso -R. One pair per line, pipe-separated: FROM|TO. Example: "Install Fedora 44|Install xiboplayer kiosk". mkksiso applies each pair to /EFI/BOOT/grub.cfg, /EFI/BOOT/BOOT.conf, /boot/grub2/grub.cfg, /boot/grub/grub.cfg, AND /isolinux/isolinux.cfg — single point of configuration across all boot firmware paths. No xorriso post-patch needed; mkksiso internally uses `-boot_image any replay` correctly.'
+        description: 'Multiline text replacements applied by mkksiso -R. One pair per line, pipe-separated: FROM|TO. Example: "Install Fedora 45|Install xiboplayer kiosk". mkksiso applies each pair to /EFI/BOOT/grub.cfg, /EFI/BOOT/BOOT.conf, /boot/grub2/grub.cfg, /boot/grub/grub.cfg, AND /isolinux/isolinux.cfg — single point of configuration across all boot firmware paths. No xorriso post-patch needed; mkksiso internally uses `-boot_image any replay` correctly.'
       skip-preflight:
         type: boolean
         default: false
