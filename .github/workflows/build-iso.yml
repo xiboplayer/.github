@@ -446,10 +446,14 @@ jobs:
 
           # Download all packages with full dependency resolution
           dnf download --resolve --alldeps --destdir=/tmp/local-repo \
-            $ALL_PACKAGES $KS_GROUPS || true
+            $ALL_PACKAGES $KS_GROUPS
 
           createrepo_c /tmp/local-repo
           PKG_COUNT=$(ls /tmp/local-repo/*.rpm 2>/dev/null | wc -l)
+          if [ "$PKG_COUNT" -eq 0 ]; then
+            echo "::error::No packages were bundled: the installer would stop at 'Error setting up repositories'"
+            exit 1
+          fi
           REPO_SIZE=$(du -sh /tmp/local-repo | cut -f1)
           echo "Local repo: $PKG_COUNT packages, $REPO_SIZE"
 
@@ -762,7 +766,24 @@ jobs:
           PACKAGE: ${{ inputs.package-name }}
           VERSION: ${{ steps.version.outputs.version }}
           DL: https://images.xiboplayer.org
+          HAS_OFFLINE: ${{ inputs.build-self-contained-iso }}
+          HAS_NETINSTALL: ${{ inputs.build-netinstall }}
         run: |
+          # List only the installers this run was asked to build.
+          ISO_ROWS=""
+          iso_row() {
+            local iso="${PACKAGE}-$1_${VERSION}_$2.iso"
+            ISO_ROWS+="${ISO_ROWS:+$'\n'}| **$3 ($2)** | $4 | [${iso}](${DL}/${PACKAGE}/${VERSION}/${iso}) |"
+          }
+          if [ "$HAS_OFFLINE" = true ]; then
+            iso_row everything x86_64 "Offline ISO" "Any PC or laptop"
+            iso_row everything aarch64 "Offline ISO" "ARM mini PCs"
+          fi
+          if [ "$HAS_NETINSTALL" = true ]; then
+            iso_row netinstall x86_64 "Network ISO" "Any PC or laptop, needs internet"
+            iso_row netinstall aarch64 "Network ISO" "ARM mini PCs, needs internet"
+          fi
+
           NOTES=$(cat <<NOTES_EOF
           # ${PACKAGE} ${TAG}
 
@@ -772,9 +793,7 @@ jobs:
 
           | Image | Hardware | Download |
           |-------|----------|----------|
-          | **Offline ISO (x86_64)** | Any PC or laptop | [${PACKAGE}-everything_${VERSION}_x86_64.iso](${DL}/${PACKAGE}/${VERSION}/${PACKAGE}-everything_${VERSION}_x86_64.iso) |
-          | **Offline ISO (aarch64)** | ARM mini PCs | [${PACKAGE}-everything_${VERSION}_aarch64.iso](${DL}/${PACKAGE}/${VERSION}/${PACKAGE}-everything_${VERSION}_aarch64.iso) |
-          | **Netinstall ISO** | PC (needs network) | [${PACKAGE}-netinstall_${VERSION}_x86_64.iso](${DL}/${PACKAGE}/${VERSION}/${PACKAGE}-netinstall_${VERSION}_x86_64.iso) |
+          ${ISO_ROWS}
           | **Raw disk (aarch64)** | Raspberry Pi 4/5 | [${PACKAGE}_${VERSION}_aarch64.raw.xz](${DL}/${PACKAGE}/${VERSION}/${PACKAGE}_${VERSION}_aarch64.raw.xz) |
           | **Raw disk (x86_64)** | Intel NUC, embedded | [${PACKAGE}_${VERSION}_x86_64.raw.xz](${DL}/${PACKAGE}/${VERSION}/${PACKAGE}_${VERSION}_x86_64.raw.xz) |
           | **QCOW2 (x86_64)** | Virtual machines | [${PACKAGE}_${VERSION}_x86_64.qcow2](${DL}/${PACKAGE}/${VERSION}/${PACKAGE}_${VERSION}_x86_64.qcow2) |
