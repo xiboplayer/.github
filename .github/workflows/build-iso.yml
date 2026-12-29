@@ -100,7 +100,7 @@ jobs:
           PACKAGE="${{ inputs.package-name }}"
           EXPECTED="${{ needs.detect-version.outputs.version }}"
           PLAYERS="xiboplayer-electron xiboplayer-chromium"
-          OTHER="arexibo xiboplayer-release xiboplayer-kiosk"
+          OTHER="xiboplayer-release xiboplayer-kiosk"
           # noarch packages are mirrored into the per-arch directories, so
           # one arch sees every package.
           REPO_URL="https://dl.xiboplayer.org/rpm/fedora/${{ inputs.fedora-version }}/x86_64/"
