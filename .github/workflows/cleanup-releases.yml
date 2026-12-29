@@ -44,6 +44,12 @@ on:
 permissions:
   contents: write
 
+# Cloudflare R2 only takes its own region names. Left unset, the region comes
+# from the runner; us-west-2 made R2 refuse multipart uploads (InvalidRegionName).
+env:
+  AWS_REGION: auto
+  AWS_DEFAULT_REGION: auto
+
 jobs:
   cleanup:
     name: Cleanup releases

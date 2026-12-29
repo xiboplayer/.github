@@ -64,6 +64,12 @@ on:
         default: false
         description: 'Upload built images as GH Actions artifacts (retention 14 days) instead of to R2 / creating a release. Use for test builds.'
 
+# Cloudflare R2 only takes its own region names. Left unset, the region comes
+# from the runner; us-west-2 made R2 refuse multipart uploads (InvalidRegionName).
+env:
+  AWS_REGION: auto
+  AWS_DEFAULT_REGION: auto
+
 jobs:
   # ── Pre-flight: wait for current package version to appear in the repo
   # then verify all required packages are present. The RPM/DEB build
