@@ -201,7 +201,7 @@ jobs:
 
       - name: Fetch shared packaging library
         run: |
-          curl -fsSL https://raw.githubusercontent.com/xibo-players/.github/main/scripts/packaging/lib-deb.sh \
+          curl -fsSL https://raw.githubusercontent.com/xiboplayer/.github/main/scripts/packaging/lib-deb.sh \
             -o /tmp/lib-deb.sh
           echo "PKG_LIB_DEB=/tmp/lib-deb.sh" >> "$GITHUB_ENV"
 

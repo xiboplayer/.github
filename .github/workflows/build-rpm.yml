@@ -195,7 +195,7 @@ jobs:
 
       - name: Fetch shared packaging library
         run: |
-          curl -fsSL https://raw.githubusercontent.com/xibo-players/.github/main/scripts/packaging/lib-rpm.sh \
+          curl -fsSL https://raw.githubusercontent.com/xiboplayer/.github/main/scripts/packaging/lib-rpm.sh \
             -o /tmp/lib-rpm.sh
           echo "PKG_LIB_RPM=/tmp/lib-rpm.sh" >> "$GITHUB_ENV"
 
