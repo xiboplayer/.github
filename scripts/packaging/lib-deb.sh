@@ -130,7 +130,8 @@ pkg_build_binary_deb() {
     local deb_file="${PKG_NAME}_${VERSION}-${RELEASE}_${arch}.deb"
 
     echo "==> Running dpkg-deb..."
-    dpkg-deb --build "$PKGDIR" "$BUILD_ROOT/${deb_file}"
+    # Files belong to root on the target, whoever runs the build.
+    dpkg-deb --root-owner-group --build "$PKGDIR" "$BUILD_ROOT/${deb_file}"
     cp -v "$BUILD_ROOT/${deb_file}" "$DIST_DIR/"
 
     echo ""
