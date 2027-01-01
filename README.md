@@ -55,11 +55,9 @@ jobs:
 - `rpm-script`: Path to RPM build script (default: `build-rpm.sh`)
 - `rpm-spec`: Path to RPM spec file (optional, e.g. `package.spec`). If provided, uses `rpmbuild` instead of `rpm-script`
 - `rpm-output-dir`: Directory where RPM files are output (default: `dist`)
-- `node-version`: Node.js version (default: `22`)
+- `node-version`: Node.js version (default: `24`)
 - `default-version`: Default version if not tagged (default: `0.2.0`)
-- `release-body`: Custom release body markdown (optional)
 - `publish-to-repo`: Publish to dl.xiboplayer.org (default: `true` - publishes on every build)
-- `create-github-release`: Create GitHub Release for tags (default: `true` - only runs on tags)
 
 **Features:**
 - Uses Fedora 45 container for native RPM building
@@ -70,7 +68,6 @@ jobs:
   - **Script approach**: Provide custom `build-rpm.sh` script for full control
 - Validates spec file or build script exists before running
 - **Publishes to the dnf repository on every successful build** (configurable)
-- Creates GitHub releases for tags (configurable)
 - **Publishes to the dnf repository with proper structure:**
   - `rpm/fedora/45/x86_64/` - 64-bit Intel/AMD packages
   - `rpm/fedora/45/aarch64/` - 64-bit ARM packages  
@@ -83,7 +80,7 @@ jobs:
 By default, RPMs are published to the yum/dnf repository on **every successful build**, making them immediately available to users. This means:
 - ✅ Push to main → RPMs published
 - ✅ Pull request builds → RPMs published (if workflow runs)
-- ✅ Tagged releases → RPMs published + GitHub Release created
+- ✅ Tagged releases → RPMs published
 - ✅ Manual workflow runs → RPMs published
 
 To disable automatic publishing, set `publish-to-repo: false` in your workflow call.
@@ -178,11 +175,9 @@ jobs:
 - `build-command`: Build command before DEB (optional)
 - `deb-script`: Path to DEB build script (default: `build-deb.sh`)
 - `deb-output-dir`: Directory where DEB files are output (default: `dist`)
-- `node-version`: Node.js version (default: `22`)
+- `node-version`: Node.js version (default: `24`)
 - `default-version`: Default version if not tagged (default: `0.2.0`)
-- `release-body`: Custom release body markdown (optional)
 - `publish-to-repo`: Publish to dl.xiboplayer.org (default: `true`)
-- `create-github-release`: Create GitHub Release for tags (default: `true`)
 - `ubuntu-version`: Ubuntu version number for repository structure (default: `24.04`)
 
 **Features:**
@@ -191,7 +186,6 @@ jobs:
 - Runs optional build command with pnpm caching
 - Validates DEB script exists before running
 - Publishes to the apt repository on every successful build (configurable)
-- Creates GitHub releases for tags (configurable)
 - Publishes to the apt repository with proper structure:
   - `deb/ubuntu/24.04/amd64/` - 64-bit Intel/AMD packages
   - `deb/ubuntu/24.04/arm64/` - 64-bit ARM packages  
@@ -227,7 +221,7 @@ jobs:
 ```
 
 **Inputs:**
-- `node-version`: Node.js version (default: `22`)
+- `node-version`: Node.js version (default: `24`)
 - `build-command`: Build command (default: `pnpm run build`)
 - `artifact-name`: Artifact name for upload (default: `pwa-dist`)
 - `tarball-name`: Name of tarball file (default: `xiboplayer-pwa-dist.tar.gz`)
@@ -264,8 +258,8 @@ jobs:
 ```
 
 **Inputs:**
-- `node-version`: Node.js version (default: `22`)
-- `publish-command`: Publish command (default: `pnpm publish --no-git-checks --access public`)
+- `node-version`: Node.js version (default: `24`)
+- `publish-command`: Publish command (default: `pnpm -r publish --no-git-checks --access public`)
 
 **Secrets:**
 - `npm-token` (required): NPM authentication token
@@ -493,7 +487,7 @@ jobs:
 ```
 
 **Inputs:**
-- `node-version`: Node.js version (default: `22`)
+- `node-version`: Node.js version (default: `24`)
 - `test-command`: Test command (default: `pnpm test`)
 
 **Features:**
