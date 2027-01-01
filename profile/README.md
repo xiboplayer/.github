@@ -61,7 +61,7 @@ Already have Fedora, Ubuntu or Debian? Add the repo and install.
 
 **Fedora**
 ```bash
-sudo dnf install https://dl.xiboplayer.org/rpm/fedora/43/noarch/xiboplayer-release-43-7.fc43.noarch.rpm
+sudo dnf install https://dl.xiboplayer.org/rpm/fedora/45/noarch/xiboplayer-release-45-8.fc45.noarch.rpm
 sudo dnf install xiboplayer-kiosk xiboplayer-chromium
 ```
 

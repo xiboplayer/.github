@@ -93,7 +93,7 @@ jobs:
 - `create-github-release`: Create GitHub Release for tags (default: `true` - only runs on tags)
 
 **Features:**
-- Uses Fedora 43 container for native RPM building
+- Uses Fedora 45 container for native RPM building
 - Installs RPM build tools (rpm-build, rpmdevtools, createrepo_c)
 - Runs optional build command with pnpm caching
 - **Two build approaches supported:**
@@ -103,9 +103,9 @@ jobs:
 - **Publishes to gh-pages dnf repository on every successful build** (configurable)
 - Creates GitHub releases for tags (configurable)
 - **Publishes to gh-pages dnf repository with proper structure:**
-  - `rpm/fedora/43/x86_64/` - 64-bit Intel/AMD packages
-  - `rpm/fedora/43/aarch64/` - 64-bit ARM packages  
-  - `rpm/fedora/43/noarch/` - Architecture-independent packages
+  - `rpm/fedora/45/x86_64/` - 64-bit Intel/AMD packages
+  - `rpm/fedora/45/aarch64/` - 64-bit ARM packages  
+  - `rpm/fedora/45/noarch/` - Architecture-independent packages
 - Automatically creates repository metadata with `createrepo_c`
 - All RPM operations run in Fedora container for consistency
 
@@ -506,7 +506,7 @@ jobs:
       # Customize the ISO grub menu — preserves the verbs (Install /
       # Test this media / Rescue), only renames the product
       iso-grub-replacements: |
-        Fedora 43|xiboplayer kiosk
+        Fedora 45|xiboplayer kiosk
       # Debug kernel cmdline — remove quiet splash, add verbose anaconda
       iso-cmdline-remove: 'quiet rhgb splash'
       iso-cmdline-append: 'systemd.log_level=debug inst.debug rd.shell rd.debug console=tty0 console=ttyS0,115200'
@@ -543,7 +543,7 @@ qemu-system-x86_64 -enable-kvm -m 4G \
 | `iso-volid: xiboplayer-kiosk` | `-V xiboplayer-kiosk` | ISO volume label becomes `xiboplayer-kiosk`. Note: Fedora's default grub.cfg has `inst.stage2=hd:LABEL=Fedora-E-dvd-x86_64-43` hardcoded — if you override the volid without also rewriting the grub.cfg via `iso-grub-replacements`, anaconda won't find stage2 and the ISO won't boot. |
 | `iso-cmdline-append: 'inst.debug'` | `-c inst.debug` | Appends `inst.debug` to every `menuentry`'s `linux` line in the embedded grub.cfg. |
 | `iso-cmdline-remove: 'quiet rhgb splash'` | `-r 'quiet rhgb splash'` | Removes `quiet`, `rhgb`, `splash` from every `menuentry`'s `linux` line — unblocks verbose kernel + systemd output during install. |
-| `iso-grub-replacements: 'Fedora 43\|xiboplayer kiosk'` | `-R 'Fedora 43' 'xiboplayer kiosk'` | Runs sed-style text replacement on grub.cfg. `Install Fedora 43` → `Install xiboplayer kiosk`, `Test this media & install Fedora 43` → `Test this media & install xiboplayer kiosk`, etc — preserves the verbs, only renames the product. Multiple lines → multiple `-R` flag pairs. |
+| `iso-grub-replacements: 'Fedora 45\|xiboplayer kiosk'` | `-R 'Fedora 45' 'xiboplayer kiosk'` | Runs sed-style text replacement on grub.cfg. `Install Fedora 45` → `Install xiboplayer kiosk`, `Test this media & install Fedora 45` → `Test this media & install xiboplayer kiosk`, etc — preserves the verbs, only renames the product. Multiple lines → multiple `-R` flag pairs. |
 
 **Common pitfalls:**
 

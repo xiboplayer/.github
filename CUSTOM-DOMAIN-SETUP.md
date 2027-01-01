@@ -23,7 +23,7 @@ This guide explains how the custom domain `dl.xiboplayer.org` was configured. Ke
 Instead of using the default GitHub Pages URL (`xiboplayer.github.io/.github`), we configured the custom domain `dl.xiboplayer.org` for cleaner, more professional URLs.
 
 **Result (Now Active):**
-- Repository URLs: `https://dl.xiboplayer.org/rpm/fedora/43/x86_64/`
+- Repository URLs: `https://dl.xiboplayer.org/rpm/fedora/45/x86_64/`
 - Setup script: `https://dl.xiboplayer.org/scripts/setup-repo.sh`
 - Documentation: `https://dl.xiboplayer.org/`
 
@@ -166,7 +166,7 @@ curl -I https://dl.xiboplayer.org/
 curl -I https://dl.xiboplayer.org/rpm/
 
 # Test architecture-specific repo
-curl -I https://dl.xiboplayer.org/rpm/fedora/43/x86_64/
+curl -I https://dl.xiboplayer.org/rpm/fedora/45/x86_64/
 ```
 
 All return successful responses.
@@ -186,7 +186,7 @@ gpgcheck=0
 EOF
 
 # Query available packages
-dnf repoquery --repofrompath=xibo,https://dl.xiboplayer.org/rpm/fedora/43/x86_64/ --available
+dnf repoquery --repofrompath=xibo,https://dl.xiboplayer.org/rpm/fedora/45/x86_64/ --available
 ```
 
 ---

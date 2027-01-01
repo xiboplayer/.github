@@ -44,9 +44,9 @@ Once enabled and the custom domain (dl.xiboplayer.org) is configured, the follow
 - https://dl.xiboplayer.org/scripts/setup-repo.sh - Setup script
 
 The RPM repository structure will be:
-- https://dl.xiboplayer.org/rpm/fedora/43/x86_64/
-- https://dl.xiboplayer.org/rpm/fedora/43/aarch64/
-- https://dl.xiboplayer.org/rpm/fedora/43/noarch/
+- https://dl.xiboplayer.org/rpm/fedora/45/x86_64/
+- https://dl.xiboplayer.org/rpm/fedora/45/aarch64/
+- https://dl.xiboplayer.org/rpm/fedora/45/noarch/
 
 The DEB repository structure will be:
 - https://dl.xiboplayer.org/deb/ubuntu/24.04/amd64/

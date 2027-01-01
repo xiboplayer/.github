@@ -19,7 +19,7 @@ https://dl.xiboplayer.org/
 ├── index.html                    # Main landing page
 ├── rpm/
 │   ├── index.html               # RPM repository index
-│   └── fedora/43/
+│   └── fedora/45/
 │       ├── x86_64/              # x86_64 packages (published by workflows)
 │       ├── aarch64/             # ARM64 packages (published by workflows)
 │       └── noarch/              # Architecture-independent packages
@@ -110,7 +110,7 @@ Check deployment status:
 ## Continuous Updates
 
 Once gh-pages exists, the RPM and image publishing workflows will automatically:
-- Add new RPMs to rpm/fedora/43/{arch}/
+- Add new RPMs to rpm/fedora/45/{arch}/
 - Create repository metadata with createrepo_c
 - Add new kiosk images to images/
 - Update the site automatically

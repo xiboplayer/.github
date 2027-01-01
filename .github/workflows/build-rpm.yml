@@ -39,12 +39,12 @@ on:
         description: 'Bind @xiboplayer scope to GitHub Packages npm and authenticate via NODE_AUTH_TOKEN. Requires the consumer to pass `secrets: inherit` so XIBO_PLAYERS_READ_TOKEN (org-level or repo-level secret) is available. Default false keeps the legacy public-npm fetch path; per-consumer opt-in via this flag.'
       fedora-version:
         type: string
-        default: '44'
+        default: '45'
         description: 'Fedora version for single-version builds (use fedora-matrix for multi-version)'
       fedora-matrix:
         type: string
         default: ''
-        description: 'JSON array of Fedora versions (e.g. ["44", "45"]). Overrides fedora-version.'
+        description: 'JSON array of Fedora versions (e.g. ["45"]). Overrides fedora-version.'
       arch-matrix:
         type: string
         default: '["x86_64"]'
@@ -88,7 +88,7 @@ jobs:
       image: fedora:${{ matrix.fedora }}
     strategy:
       matrix:
-        fedora: ${{ fromJSON(inputs.fedora-matrix || format('["{0}"]', inputs.fedora-version || '44')) }}
+        fedora: ${{ fromJSON(inputs.fedora-matrix || format('["{0}"]', inputs.fedora-version || '45')) }}
         arch: ${{ fromJSON(inputs.arch-matrix) }}
 
     steps:
@@ -293,7 +293,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     container:
-      image: fedora:${{ inputs.fedora-version || '44' }}
+      image: fedora:${{ inputs.fedora-version || '45' }}
 
     steps:
       - name: Download all RPM artifacts
@@ -419,7 +419,7 @@ jobs:
     if: inputs.publish-to-repo
     runs-on: ubuntu-latest
     container:
-      image: fedora:44
+      image: fedora:45
 
     steps:
       - name: Install tools
@@ -446,7 +446,7 @@ jobs:
             [[ "$NAME" == RPM-GPG-KEY-* ]] && continue
 
             # Filenames are standard RPM names emitted by rpmbuild, e.g.
-            #   xiboplayer-electron-0.7.22-1.fc44.x86_64.rpm
+            #   xiboplayer-electron-0.7.22-1.fc45.x86_64.rpm
             #   xiboplayer-electron-0.7.22-1.fc45.aarch64.rpm
             # Parse the Fedora version from the %{dist} segment (.fcNN.),
             # so a new release in the caller's fedora-matrix needs no edit here.

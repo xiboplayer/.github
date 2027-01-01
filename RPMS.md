@@ -16,9 +16,9 @@ This page shows:
 
 ### Direct Architecture URLs
 
-- **x86_64** (64-bit Intel/AMD): https://dl.xiboplayer.org/rpm/fedora/43/x86_64/
-- **aarch64** (64-bit ARM): https://dl.xiboplayer.org/rpm/fedora/43/aarch64/
-- **noarch** (Architecture independent): https://dl.xiboplayer.org/rpm/fedora/43/noarch/
+- **x86_64** (64-bit Intel/AMD): https://dl.xiboplayer.org/rpm/fedora/45/x86_64/
+- **aarch64** (64-bit ARM): https://dl.xiboplayer.org/rpm/fedora/45/aarch64/
+- **noarch** (Architecture independent): https://dl.xiboplayer.org/rpm/fedora/45/noarch/
 
 ## GitHub Releases
 
@@ -97,7 +97,7 @@ To verify that RPMs have been published:
 2. **Browse gh-pages**: Visit https://dl.xiboplayer.org/rpm/
 3. **Query the repository**:
    ```bash
-   dnf repoquery --repofrompath=xibo,https://dl.xiboplayer.org/rpm/fedora/43/x86_64/ --available
+   dnf repoquery --repofrompath=xibo,https://dl.xiboplayer.org/rpm/fedora/45/x86_64/ --available
    ```
 
 ## Troubleshooting
