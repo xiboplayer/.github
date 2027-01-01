@@ -39,7 +39,7 @@ jobs:
       
       - name: Initialize gh-pages content
         run: |
-          mkdir -p gh-pages-deploy/rpm/fedora/43/{x86_64,aarch64,noarch}
+          mkdir -p gh-pages-deploy/rpm/fedora/45/{x86_64,aarch64,noarch}
           mkdir -p gh-pages-deploy/images
           mkdir -p gh-pages-deploy/scripts
           
@@ -122,7 +122,7 @@ jobs:
           </head>
           <body>
               <h1>📦 RPM Repository</h1>
-              <p>Architectures: <a href="fedora/43/x86_64/">x86_64</a> | <a href="fedora/43/aarch64/">aarch64</a> | <a href="fedora/43/noarch/">noarch</a></p>
+              <p>Architectures: <a href="fedora/45/x86_64/">x86_64</a> | <a href="fedora/45/aarch64/">aarch64</a> | <a href="fedora/45/noarch/">noarch</a></p>
               <h2>Installation</h2>
               <pre>curl -fsSL https://dl.xiboplayer.org/scripts/setup-repo.sh | sudo bash
           sudo dnf install xiboplayer-electron</pre>
@@ -153,9 +153,9 @@ jobs:
           IMGEOF
           
           # Create .gitkeep files
-          touch gh-pages-deploy/rpm/fedora/43/x86_64/.gitkeep
-          touch gh-pages-deploy/rpm/fedora/43/aarch64/.gitkeep
-          touch gh-pages-deploy/rpm/fedora/43/noarch/.gitkeep
+          touch gh-pages-deploy/rpm/fedora/45/x86_64/.gitkeep
+          touch gh-pages-deploy/rpm/fedora/45/aarch64/.gitkeep
+          touch gh-pages-deploy/rpm/fedora/45/noarch/.gitkeep
           
           echo "✓ gh-pages content created"
       
