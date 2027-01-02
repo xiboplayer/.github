@@ -2,11 +2,11 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in any `xibo-players` repository,
+If you discover a security vulnerability in any `xiboplayer` repository,
 please report it privately to the maintainer rather than opening a public
 issue.
 
-**Email:** Pau Aliagas <linuxnow@gmail.com>
+**Email:** security@xiboplayer.org
 
 Please include:
 
@@ -34,7 +34,7 @@ discretion.
 ## Scope
 
 This policy applies to all repositories in the
-[xibo-players](https://github.com/xiboplayer) organisation. For
+[xiboplayer](https://github.com/xiboplayer) organisation. For
 vulnerabilities in upstream Xibo CMS, please report to the Xibo project at
 [xibosignage/xibo-cms](https://github.com/xibosignage/xibo-cms).
 

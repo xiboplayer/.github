@@ -2,38 +2,7 @@
 
 This repository contains reusable GitHub Actions workflows that can be used across all Xibo Players repositories. By centralizing workflows here, we maintain consistency and reduce duplication.
 
-> **⚠️ Initial Setup Required**: Before the Quick Links below work, the `gh-pages` branch needs to be initialized. See [GH-PAGES-SETUP.md](GH-PAGES-SETUP.md) for instructions.
-> 
-> **🌐 Custom Domain**: Want to use `dl.xiboplayer.org` instead of the GitHub Pages URL? See [CUSTOM-DOMAIN-SETUP.md](CUSTOM-DOMAIN-SETUP.md) for complete setup instructions.
-
-## 🔗 Quick Links
-
-- **📦 Browse Published RPMs**: https://dl.xiboplayer.org/rpm/
-- **📦 Browse Published DEBs**: https://dl.xiboplayer.org/deb/
-- **💿 Browse Kiosk Images**: https://dl.xiboplayer.org/images/
-- **📖 Where Can I See the RPMs?**: [RPMS.md](RPMS.md)
-- **🔧 Repository Setup Script**: https://dl.xiboplayer.org/scripts/setup-repo.sh
-
-### Install from RPM Repository (Fedora/RHEL)
-
-```bash
-# Quick setup
-curl -fsSL https://dl.xiboplayer.org/scripts/setup-repo.sh | sudo bash
-
-# Install packages
-sudo dnf install xiboplayer-electron
-```
-
-### Install from DEB Repository (Debian/Ubuntu)
-
-```bash
-# Add repository
-echo "deb [trusted=yes] https://xiboplayer.github.io/.github/deb/ubuntu/24.04 ./" | sudo tee /etc/apt/sources.list.d/xibo-players.list
-sudo apt-get update
-
-# Install packages
-sudo apt-get install xiboplayer-electron
-```
+To install a player, see the [downloads page](https://www.xiboplayer.org/downloads/).
 
 ---
 
@@ -41,7 +10,7 @@ sudo apt-get install xiboplayer-electron
 
 ### 1. Build RPM (`build-rpm.yml`)
 
-Builds RPM packages for Linux distributions and publishes them to a yum/dnf repository on gh-pages.
+Builds RPM packages for Linux distributions and publishes them to the dnf repository at dl.xiboplayer.org.
 
 **Usage:**
 ```yaml
@@ -86,11 +55,9 @@ jobs:
 - `rpm-script`: Path to RPM build script (default: `build-rpm.sh`)
 - `rpm-spec`: Path to RPM spec file (optional, e.g. `package.spec`). If provided, uses `rpmbuild` instead of `rpm-script`
 - `rpm-output-dir`: Directory where RPM files are output (default: `dist`)
-- `node-version`: Node.js version (default: `22`)
+- `node-version`: Node.js version (default: `24`)
 - `default-version`: Default version if not tagged (default: `0.2.0`)
-- `release-body`: Custom release body markdown (optional)
-- `publish-to-repo`: Publish to gh-pages repository (default: `true` - publishes on every build)
-- `create-github-release`: Create GitHub Release for tags (default: `true` - only runs on tags)
+- `publish-to-repo`: Publish to dl.xiboplayer.org (default: `true` - publishes on every build)
 
 **Features:**
 - Uses Fedora 45 container for native RPM building
@@ -100,9 +67,8 @@ jobs:
   - **Spec file approach**: Provide `.spec` file, workflow runs `rpmbuild` automatically
   - **Script approach**: Provide custom `build-rpm.sh` script for full control
 - Validates spec file or build script exists before running
-- **Publishes to gh-pages dnf repository on every successful build** (configurable)
-- Creates GitHub releases for tags (configurable)
-- **Publishes to gh-pages dnf repository with proper structure:**
+- **Publishes to the dnf repository on every successful build** (configurable)
+- **Publishes to the dnf repository with proper structure:**
   - `rpm/fedora/45/x86_64/` - 64-bit Intel/AMD packages
   - `rpm/fedora/45/aarch64/` - 64-bit ARM packages  
   - `rpm/fedora/45/noarch/` - Architecture-independent packages
@@ -114,7 +80,7 @@ jobs:
 By default, RPMs are published to the yum/dnf repository on **every successful build**, making them immediately available to users. This means:
 - ✅ Push to main → RPMs published
 - ✅ Pull request builds → RPMs published (if workflow runs)
-- ✅ Tagged releases → RPMs published + GitHub Release created
+- ✅ Tagged releases → RPMs published
 - ✅ Manual workflow runs → RPMs published
 
 To disable automatic publishing, set `publish-to-repo: false` in your workflow call.
@@ -173,54 +139,13 @@ VERSION="$1"
 # Your custom RPM build logic here
 ```
 
-**Installing Published RPMs:**
-
-Once your RPMs are published, users can install them from your gh-pages repository:
-
-```bash
-# Add the repository
-sudo tee /etc/yum.repos.d/xibo-players.repo <<'EOF'
-[xibo-players]
-name=Xibo Players
-baseurl=https://dl.xiboplayer.org/rpm/fedora/$releasever/$basearch/
-enabled=1
-gpgcheck=0
-EOF
-
-# Install your package
-sudo dnf install your-package-name
-```
-
-Or use the setup script:
-
-```bash
-curl -fsSL https://dl.xiboplayer.org/scripts/setup-repo.sh | sudo bash
-```
-
-**Repository Structure:**
-
-The workflow publishes RPMs to gh-pages in this structure:
-```
-rpm/
-├── index.html                    # Repository information page
-├── fedora/
-│   └── 43/
-│       ├── x86_64/
-│       │   ├── *.rpm
-│       │   └── repodata/        # Repository metadata
-│       ├── aarch64/
-│       │   ├── *.rpm
-│       │   └── repodata/
-│       └── noarch/
-│           ├── *.rpm
-│           └── repodata/
-```
+To install the published packages, see the [downloads page](https://www.xiboplayer.org/downloads/).
 
 ---
 
 ### 2. Build DEB (`build-deb.yml`)
 
-Builds DEB packages for Debian/Ubuntu distributions and publishes them to an apt repository on gh-pages.
+Builds DEB packages for Debian/Ubuntu distributions and publishes them to the apt repository at dl.xiboplayer.org.
 
 **Usage:**
 ```yaml
@@ -250,11 +175,9 @@ jobs:
 - `build-command`: Build command before DEB (optional)
 - `deb-script`: Path to DEB build script (default: `build-deb.sh`)
 - `deb-output-dir`: Directory where DEB files are output (default: `dist`)
-- `node-version`: Node.js version (default: `22`)
+- `node-version`: Node.js version (default: `24`)
 - `default-version`: Default version if not tagged (default: `0.2.0`)
-- `release-body`: Custom release body markdown (optional)
-- `publish-to-repo`: Publish to gh-pages repository (default: `true`)
-- `create-github-release`: Create GitHub Release for tags (default: `true`)
+- `publish-to-repo`: Publish to dl.xiboplayer.org (default: `true`)
 - `ubuntu-version`: Ubuntu version number for repository structure (default: `24.04`)
 
 **Features:**
@@ -262,26 +185,14 @@ jobs:
 - Installs DEB build tools with dpkg-dev
 - Runs optional build command with pnpm caching
 - Validates DEB script exists before running
-- Publishes to gh-pages apt repository on every successful build (configurable)
-- Creates GitHub releases for tags (configurable)
-- Publishes to gh-pages apt repository with proper structure:
+- Publishes to the apt repository on every successful build (configurable)
+- Publishes to the apt repository with proper structure:
   - `deb/ubuntu/24.04/amd64/` - 64-bit Intel/AMD packages
   - `deb/ubuntu/24.04/arm64/` - 64-bit ARM packages  
   - `deb/ubuntu/24.04/all/` - Architecture-independent packages
 - Automatically creates repository metadata with `dpkg-scanpackages`
 
-**Installing Published DEBs:**
-
-Once your DEBs are published, users can install them from your gh-pages repository:
-
-```bash
-# Add the repository
-echo "deb [trusted=yes] https://xiboplayer.github.io/.github/deb/ubuntu/24.04 ./" | sudo tee /etc/apt/sources.list.d/xibo-players.list
-sudo apt-get update
-
-# Install your package
-sudo apt-get install your-package-name
-```
+To install the published packages, see the [downloads page](https://www.xiboplayer.org/downloads/).
 
 ---
 
@@ -310,7 +221,7 @@ jobs:
 ```
 
 **Inputs:**
-- `node-version`: Node.js version (default: `22`)
+- `node-version`: Node.js version (default: `24`)
 - `build-command`: Build command (default: `pnpm run build`)
 - `artifact-name`: Artifact name for upload (default: `pwa-dist`)
 - `tarball-name`: Name of tarball file (default: `xiboplayer-pwa-dist.tar.gz`)
@@ -347,8 +258,8 @@ jobs:
 ```
 
 **Inputs:**
-- `node-version`: Node.js version (default: `22`)
-- `publish-command`: Publish command (default: `pnpm publish --no-git-checks --access public`)
+- `node-version`: Node.js version (default: `24`)
+- `publish-command`: Publish command (default: `pnpm -r publish --no-git-checks --access public`)
 
 **Secrets:**
 - `npm-token` (required): NPM authentication token
@@ -576,7 +487,7 @@ jobs:
 ```
 
 **Inputs:**
-- `node-version`: Node.js version (default: `22`)
+- `node-version`: Node.js version (default: `24`)
 - `test-command`: Test command (default: `pnpm test`)
 
 **Features:**
@@ -669,7 +580,6 @@ For issues or questions:
 ## Roadmap
 
 Planned additions:
-- [ ] ISO image building workflow
 - [ ] Docker image building workflow
 - [ ] Automated dependency updates workflow
 - [ ] Security scanning workflow
