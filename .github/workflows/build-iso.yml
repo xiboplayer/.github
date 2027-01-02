@@ -105,10 +105,12 @@ jobs:
           # one arch sees every package.
           REPO_URL="https://dl.xiboplayer.org/rpm/fedora/${{ inputs.fedora-version }}/x86_64/"
 
+          # The repository keeps two versions of each package: ask for the
+          # newest one, on a line of its own (dnf5 ends no line by itself).
           query() {
             dnf -q --nogpgcheck --setopt=metadata_expire=0 --refresh \
               --repofrompath "xp,$REPO_URL" --repo xp \
-              repoquery --qf '%{name} %{version}-%{release}' "$@" 2>/dev/null
+              repoquery --latest-limit=1 --qf '%{name} %{version}-%{release}\n' "$@" 2>/dev/null
           }
 
           # Wait up to 20 min for the repo to update (RPM build + update-repos)
